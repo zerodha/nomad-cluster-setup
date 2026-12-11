@@ -48,6 +48,14 @@ compare behaviour, and keep the old cluster as the rollback until the end.
 
 The [CHANGELOG](../CHANGELOG.md) lists every change.
 
+## Custom boot scripts
+
+Review any `extra_script` or `extra_script_content` before upgrading. These
+scripts run before Nomad is configured or started. They can write files into
+`/etc/nomad.d`, but remove any commands that start or restart Nomad. The final
+client setup script writes the agent configuration and restarts Nomad. Static
+nodes mount their data volumes before running the extra script.
+
 ## Stateful nodes
 
 `static_nodes` replaces the v1 `ec2` client type:

@@ -114,6 +114,10 @@ The [`setup_client`](./modules/nomad-clients/scripts/setup_client.tftpl.sh) scri
 - Prepares configurations for different task drivers.
 - Does not drain on shutdown: a node that reboots in place would come back ineligible ([hashicorp/nomad#17093](https://github.com/hashicorp/nomad/issues/17093)). Drain a node yourself before planned maintenance.
 
+### Custom boot scripts
+
+Use `extra_script` for a script file or `extra_script_content` for inline shell code. Cloud-init runs `10-extra-script.sh` before Nomad is configured or started. It can add files to `/etc/nomad.d`, but it must not start or restart Nomad. A static node mounts its data volume first using `00-data-volume.sh`. The final script, `20-setup-client.sh`, writes the client configuration and restarts Nomad.
+
 ### Stateful nodes
 
 For databases and other stateful jobs, set `static_nodes` instead of using the ASG. Each named node is a standalone instance with its own EBS data volume, mounted at `/var/lib/nomad-data` and exposed as the Nomad host volume `data`. The volume outlives the instance, so replacing the node for a new AMI keeps the data. See [Upgrading from v1 to v2](./docs/upgrading-v1-to-v2.md#stateful-nodes) for job constraints and the replacement procedure.

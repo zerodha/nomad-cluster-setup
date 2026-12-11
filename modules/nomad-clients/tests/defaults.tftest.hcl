@@ -23,6 +23,11 @@ run "plans_asg_with_defaults" {
   command = plan
 
   assert {
+    condition     = [for part in data.cloudinit_config.config.part : part.filename] == ["10-extra-script.sh", "20-setup-client.sh"]
+    error_message = "The ASG must run the extra script before configuring and starting Nomad."
+  }
+
+  assert {
     condition     = length(aws_launch_template.nomad_client.user_data) > 0
     error_message = "Launch template user_data must not be empty."
   }
