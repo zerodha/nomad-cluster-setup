@@ -20,18 +20,19 @@ data "cloudinit_config" "config" {
   gzip          = false
   base64_encode = false
 
+  # Cloud-init runs scripts in filename order. The extra script runs first.
   part {
-    filename     = "setup_client.sh"
-    content_type = "text/x-shellscript"
-    content      = local.setup_client
-  }
-
-  part {
-    filename     = "extra_script.sh"
+    filename     = "10-extra-script.sh"
     content_type = "text/x-shellscript"
     merge_type   = "str(append)"
     content = var.extra_script_content != "" ? var.extra_script_content : (
       var.extra_script != "" ? file(var.extra_script) : "#!/bin/bash"
     )
+  }
+
+  part {
+    filename     = "20-setup-client.sh"
+    content_type = "text/x-shellscript"
+    content      = local.setup_client
   }
 }

@@ -38,6 +38,11 @@ run "static_nodes_replace_the_asg" {
   command = plan
 
   assert {
+    condition     = [for part in data.cloudinit_config.static["pg-1"].part : part.filename] == ["00-data-volume.sh", "10-extra-script.sh", "20-setup-client.sh"]
+    error_message = "Static nodes must mount the data volume, run the extra script, then configure and start Nomad."
+  }
+
+  assert {
     condition     = length(aws_autoscaling_group.nomad_client) == 0 && length(aws_instance.static) == 1
     error_message = "static_nodes must create instances instead of the ASG."
   }

@@ -247,13 +247,13 @@ variable "nomad_client_exec_host_volumes" {
 }
 
 variable "extra_script" {
-  description = "Path to custom script to be run as part of cloud-init"
+  description = "Path to a custom cloud-init shell script. Runs before Nomad is configured or started. May write files to /etc/nomad.d but must not start or restart Nomad. The client setup script restarts Nomad last."
   type        = string
   default     = ""
 }
 
 variable "extra_script_content" {
-  description = "Inline cloud-init shell script content. Takes precedence over extra_script if set."
+  description = "Inline cloud-init shell script content. Takes precedence over extra_script if set. Runs before Nomad is configured or started. May write files to /etc/nomad.d but must not start or restart Nomad. The client setup script restarts Nomad last."
   type        = string
   default     = ""
 }
